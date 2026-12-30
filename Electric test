@@ -1,0 +1,1950 @@
+{
+  "schemaVersion": "1.0.0",
+  "module": "Heavy Equipment DC Electrical Troubleshooting - Year 1 Apprentice",
+  "tier": 1,
+  "tierTitle": "Tier 1: Basic Circuits, Fuses & Meter Setup",
+  "remedialDepth": 2,
+  "nodes": [
+    {
+      "id": "T1_Q1",
+      "tier": 1,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Blown Meter Fuse",
+      "scenario": "You ask an apprentice to check the current draw of a cab work light using a standard digital multimeter (DMM). They set the dial to Amps (10A) and touch the red and black leads directly across the battery positive and negative terminals.",
+      "question": "What happens immediately, and how should the meter actually be connected to measure amperage safely?",
+      "expectedAnswerSummary": "Putting an ammeter in parallel across a voltage source creates a dead short, blowing the meter's internal fuse. To measure current, break (open) the circuit and wire the meter in series so current flows through it.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The meter reads 24V safely; connect in parallel across the light.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Setting a DMM to Amps removes internal resistance. Connecting it across battery posts creates a dead short, not a voltage reading.",
+          "nextNodeId": "T1_Q1_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "The meter fuse blows immediately; open the circuit and connect the meter in series.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! An ammeter has near-zero internal resistance and must be wired in series so the work light limits total current flow.",
+          "nextNodeId": "T1_Q2"
+        },
+        {
+          "id": "C",
+          "text": "The work light glows brighter; connect the red lead to positive and black to chassis ground.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Touching positive and chassis ground while set to Amps creates a direct short to ground through the meter's internal shunt.",
+          "nextNodeId": "T1_Q1_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The meter displays OL; switch the dial to Ohms while the light is turned on.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. An ammeter across battery posts will blow its fuse instantly, and you should never measure Ohms on a live, powered circuit.",
+          "nextNodeId": "T1_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q1_REM_1",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T1_Q1",
+      "title": "Step 1 Remedial: Internal Meter Resistance",
+      "scenario": "Let's step back to how a multimeter works. When set to Volts, a meter has very high internal resistance (10+ Megaohms). When set to Amps (10A), it uses a thick metal shunt with almost zero resistance.",
+      "question": "What happens when you connect a zero-resistance path directly between Battery Positive (+) and Battery Negative (-)?",
+      "expectedAnswerSummary": "Connecting a zero-resistance path across battery terminals creates a direct short circuit with massive uncontrolled current flow.",
+      "options": [
+        {
+          "id": "A",
+          "text": "An open circuit stops all electron flow.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite. An open circuit is a break in the path. Connecting (+) directly to (-) completes an unrestricted path.",
+          "nextNodeId": "T1_Q1_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "A direct short circuit occurs, causing massive current to surge and blow the fuse.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on. Without a load (like a bulb or motor) to limit current, amperage spikes instantly and pops the meter's protective fuse.",
+          "nextNodeId": "T1_Q1_REM_2"
+        },
+        {
+          "id": "C",
+          "text": "Voltage drops to zero safely with no current flow.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A battery stores chemical energy ready to push huge current the instant a zero-resistance bridge connects its posts.",
+          "nextNodeId": "T1_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q1_REM_2",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T1_Q1",
+      "title": "Step 2 Remedial: Series vs. Parallel Hookup",
+      "scenario": "Now that we know an ammeter acts like a plain piece of wire, we need the work light itself to stay in the path to limit the current.",
+      "question": "How must you physically hook up the meter leads so electricity flows through BOTH the meter and the work light?",
+      "expectedAnswerSummary": "Unplug one wire at the light or fuse, and place the meter leads in the gap so current flows through the meter in series.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Leave everything plugged in and touch the leads to both battery posts (Parallel).",
+          "isCorrect": false,
+          "tailoredFeedback": "Remember Step 1: touching both battery posts bypasses the light and blows the fuse.",
+          "nextNodeId": "T1_Q1_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "Unplug the power wire at the light and bridge the gap with the meter leads (Series).",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Now let's return to the original scenario and solve it.",
+          "nextNodeId": "T1_Q1"
+        },
+        {
+          "id": "C",
+          "text": "Touch both meter leads to the same positive terminal.",
+          "isCorrect": false,
+          "tailoredFeedback": "Touching the same terminal gives zero difference in potential and measures nothing.",
+          "nextNodeId": "T1_Q1_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q2",
+      "tier": 1,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Mystery 'OL' Reading",
+      "scenario": "A skid steer's horn doesn't work. You unplug the horn harness, set your DMM to Ohms (\u03a9), and touch the leads across the two horn terminals. The display reads 'OL'.",
+      "question": "What does 'OL' mean on your multimeter, and what is your diagnosis of the horn?",
+      "expectedAnswerSummary": "'OL' stands for Over Limit (infinite resistance / open circuit). The internal coil inside the horn is broken, meaning the horn is faulty.",
+      "options": [
+        {
+          "id": "A",
+          "text": "OL means Zero Resistance; the horn coil is good and the wiring is bad.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Zero resistance reads '0.0 \u03a9'. 'OL' means resistance is too high to measure (an open break).",
+          "nextNodeId": "T1_Q2_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "OL means Over Limit (infinite resistance); the horn's internal coil is open and must be replaced.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! 'OL' indicates an open circuit with no continuous path for current through the horn.",
+          "nextNodeId": "T1_Q3"
+        },
+        {
+          "id": "C",
+          "text": "OL means Overload; the horn is drawing too many amps from the meter.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. When measuring Ohms on an unplugged component, the meter only uses a tiny internal battery signal.",
+          "nextNodeId": "T1_Q2_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "OL means On-Line; the horn is ready to operate.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. 'OL' stands for Over Limit (or Open Loop), indicating no electrical continuity.",
+          "nextNodeId": "T1_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q2_REM_1",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T1_Q2",
+      "title": "Step 1 Remedial: Interpreting Meter 'OL'",
+      "scenario": "Turn your DMM to Ohms (\u03a9) and hold the two test leads apart in the air without touching anything. Your screen will display 'OL'.",
+      "question": "Since air prevents electricity from jumping between the leads, what does 'OL' represent?",
+      "expectedAnswerSummary": "OL represents infinite resistance (an open circuit where no current can pass).",
+      "options": [
+        {
+          "id": "A",
+          "text": "A complete, unbroken wire path.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014when the leads are apart in the air, there is no path at all.",
+          "nextNodeId": "T1_Q2_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Infinite resistance (an open break in the path).",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! 'OL' always means the path is broken or resistance exceeds the meter's limit.",
+          "nextNodeId": "T1_Q2_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q2_REM_2",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T1_Q2",
+      "title": "Step 2 Remedial: Testing a Component Coil",
+      "scenario": "Inside a working horn or solenoid is a continuous coil of copper wire that typically measures between 2 \u03a9 and 20 \u03a9.",
+      "question": "If you test across a horn's two pins and see 'OL' instead of 2\u201320 \u03a9, what happened inside the horn?",
+      "expectedAnswerSummary": "The internal copper coil wire has snapped or burned open, breaking continuity.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The internal copper wire snapped or burned open.",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Now retry the main horn scenario.",
+          "nextNodeId": "T1_Q2"
+        },
+        {
+          "id": "B",
+          "text": "The horn is working properly and has low resistance.",
+          "isCorrect": false,
+          "tailoredFeedback": "Low resistance would display a small number like '4.5 \u03a9', never 'OL'.",
+          "nextNodeId": "T1_Q2_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q3",
+      "tier": 1,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Repeatedly Blowing Fuse",
+      "scenario": "A 15-amp fuse for a wheel loader's backup alarm blows the instant you turn the key to the ON position\u2014even though the shifter is still in Neutral and not in Reverse.",
+      "question": "What type of fault is occurring, and which section of the circuit must it be in?",
+      "expectedAnswerSummary": "It is a short to ground located on the power-feed wire between the fuse panel and the open reverse switch.",
+      "options": [
+        {
+          "id": "A",
+          "text": "An open circuit inside the backup alarm itself.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. An open circuit stops current flow and will never blow a fuse.",
+          "nextNodeId": "T1_Q3_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "A short to ground located between the fuse panel and the reverse switch.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Since the reverse switch is still open in Neutral, power hasn't reached the alarm yet\u2014proving the short is before the switch.",
+          "nextNodeId": "T1_Q4"
+        },
+        {
+          "id": "C",
+          "text": "A short to ground located between the reverse switch and the backup alarm.",
+          "isCorrect": false,
+          "tailoredFeedback": "Close on the fault type, but think about circuit flow: in Neutral, the reverse switch is open, blocking power from reaching that downstream wire.",
+          "nextNodeId": "T1_Q3_REM_2"
+        },
+        {
+          "id": "D",
+          "text": "High resistance in the backup alarm ground strap.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. High resistance lowers amperage flow; only excessive amperage (a short) blows a fuse.",
+          "nextNodeId": "T1_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q3_REM_1",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T1_Q3",
+      "title": "Step 1 Remedial: What Blows a Fuse?",
+      "scenario": "A 15-amp fuse is designed to melt when current exceeds 15 amps.",
+      "question": "Which electrical fault causes current (amperage) to spike above a fuse's rating?",
+      "expectedAnswerSummary": "A short to ground bypasses the load, letting unrestricted current rush through the fuse.",
+      "options": [
+        {
+          "id": "A",
+          "text": "An open wire or corroded plug.",
+          "isCorrect": false,
+          "tailoredFeedback": "Opens and corrosion restrict or stop current flow\u2014they never blow fuses.",
+          "nextNodeId": "T1_Q3_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "A short to ground (bare power wire touching the metal frame).",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Bypassing the load creates a direct path to ground, spiking current and popping the fuse.",
+          "nextNodeId": "T1_Q3_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q3_REM_2",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T1_Q3",
+      "title": "Step 2 Remedial: Isolating Faults Before vs. After a Switch",
+      "scenario": "Picture the circuit order: Battery -> Key Switch -> 15A Fuse -> Wire A -> Reverse Switch -> Wire B -> Backup Alarm.",
+      "question": "When the shifter is in Neutral, the Reverse Switch is OPEN. Which wire is energized when you turn the key ON?",
+      "expectedAnswerSummary": "Only Wire A is energized because the open Reverse Switch stops power from reaching Wire B.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only Wire A (between the fuse and the Reverse Switch).",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! A fault on Wire B cannot blow a fuse until the switch closes. Now retry the main question.",
+          "nextNodeId": "T1_Q3"
+        },
+        {
+          "id": "B",
+          "text": "Both Wire A and Wire B.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014an open switch acts like a drawbridge that is up; electricity stops at Wire A.",
+          "nextNodeId": "T1_Q3_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q4",
+      "tier": 1,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Dim Work Lights",
+      "scenario": "All four halogen cab work lights on a wheel loader turn on, but they glow dim orange instead of bright white. You measure a healthy 24.4V at the batteries.",
+      "question": "What type of fault is causing this, and where is the smartest place to check first?",
+      "expectedAnswerSummary": "Unwanted high resistance in a shared portion of the circuit, such as a corroded common ground strap or failing master light switch/relay.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A direct short to ground; check each bulb filament individually.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A direct short to ground would blow the circuit fuse rather than dim all four bulbs equally.",
+          "nextNodeId": "T1_Q4_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Unwanted high resistance; inspect the shared common ground or master light relay/switch first.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Because all four lights share the same symptom, the resistance must be in a shared feed or common ground path.",
+          "nextNodeId": "T1_Q5"
+        },
+        {
+          "id": "C",
+          "text": "An open circuit; replace all four halogen bulbs.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. An open circuit would keep the lights completely off, and four bulbs rarely fail identically at the exact same moment.",
+          "nextNodeId": "T1_Q4_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Alternator overcharging; disconnect the batteries while running.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Overcharging would make bulbs overly bright before burning them out\u2014and never disconnect batteries on a running machine.",
+          "nextNodeId": "T1_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q4_REM_1",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T1_Q4",
+      "title": "Step 1 Remedial: Effect of Unwanted Resistance",
+      "scenario": "Corrosion or a loose bolt adds extra resistance (Ohms) into a lighting circuit.",
+      "question": "How does extra resistance affect voltage reaching the bulbs and the brightness of the lights?",
+      "expectedAnswerSummary": "Extra resistance steals voltage (voltage drop) and reduces current flow, causing bulbs to glow dimly.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It steals voltage before the bulbs, causing them to glow dim.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Any unwanted resistance acts like a second load, consuming voltage meant for the lights.",
+          "nextNodeId": "T1_Q4_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "It increases amperage and blows the fuse immediately.",
+          "isCorrect": false,
+          "tailoredFeedback": "Remember Ohm's Law: increasing resistance lowers current flow rather than increasing it.",
+          "nextNodeId": "T1_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q4_REM_2",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T1_Q4",
+      "title": "Step 2 Remedial: Shared vs. Individual Faults",
+      "scenario": "Four work lights are wired in parallel from one cab roof ground stud and one cab light relay.",
+      "question": "When ALL FOUR lights fail in the exact same way at once, where is the fault located?",
+      "expectedAnswerSummary": "In a component or wire shared by all four lights (common ground or main feed), rather than four separate individual wires.",
+      "options": [
+        {
+          "id": "A",
+          "text": "In a shared component like the common cab ground or main power relay.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Always check shared branches first when multiple loads act up together. Now retry the main scenario.",
+          "nextNodeId": "T1_Q4"
+        },
+        {
+          "id": "B",
+          "text": "All four individual bulbs went bad at the exact same second.",
+          "isCorrect": false,
+          "tailoredFeedback": "In diagnostics, a single shared failure point is almost always the cause when multiple components act identically.",
+          "nextNodeId": "T1_Q4_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q5",
+      "tier": 1,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Floating Meter Ground",
+      "scenario": "An apprentice checks for 24V power at a rear taillight plug. They touch the red DMM lead to the power pin and touch the black DMM lead to a painted bolt on the machine's rear counterweight, reading 0.0V. They declare the power wire dead.",
+      "question": "Why might their diagnosis be wrong, and how should they verify it?",
+      "expectedAnswerSummary": "Paint acts as an electrical insulator, preventing a valid ground reference for the meter. They should move the black lead to clean bare metal or a jumper wire connected directly to battery negative.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The red and black leads are reversed; swap them to read 24V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Swapping leads on a DMM would just show '-24.0V' if a valid ground existed\u2014not '0.0V'.",
+          "nextNodeId": "T1_Q5_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Paint insulates the meter lead; move the black lead to clean bare metal or a direct battery negative jumper.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! A voltmeter measures the difference between two points\u2014if your black lead isn't touching clean ground, you cannot read battery voltage.",
+          "nextNodeId": "TIER_1_COMPLETE"
+        },
+        {
+          "id": "C",
+          "text": "Rear counterweights are made of plastic; switch the meter to AC Volts.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Counterweights are solid cast iron/steel, and heavy equipment lighting runs on DC Volts.",
+          "nextNodeId": "T1_Q5_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The DMM battery is dead; unplug the taillight fuse to test.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. If the DMM battery were dead, the screen would be blank or show a low-battery icon.",
+          "nextNodeId": "T1_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q5_REM_1",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T1_Q5",
+      "title": "Step 1 Remedial: How a Voltmeter Reads Potential",
+      "scenario": "A voltmeter does not measure electricity in just one wire\u2014it compares the electrical pressure between the RED lead and the BLACK lead.",
+      "question": "If the red lead touches 24V, but the black lead touches thick yellow industrial paint (an insulator), what will the meter display?",
+      "expectedAnswerSummary": "0.0V, because paint blocks the meter from connecting to the ground reference.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.0V, because the paint blocks contact with the metal ground.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Without a true ground reference on the black lead, the meter cannot measure voltage.",
+          "nextNodeId": "T1_Q5_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "24.0V, because the red lead is touching live power.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014both meter leads must make clean electrical contact to complete the measurement.",
+          "nextNodeId": "T1_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T1_Q5_REM_2",
+      "tier": 1,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T1_Q5",
+      "title": "Step 2 Remedial: Establishing a Known Good Ground",
+      "scenario": "Heavy equipment frames are coated in thick primers, grease, and rust, and some sub-frames are mounted on rubber isolation pads.",
+      "question": "What is the most reliable way to give your black meter lead a 'Known Good Ground' during troubleshooting?",
+      "expectedAnswerSummary": "Clip a long test lead directly to the battery negative (-) post or a verified unpainted frame ground stud.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Use a long test jumper clipped directly to the battery negative (-) post.",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Going straight to battery negative removes all guesswork. Now retry the main taillight scenario.",
+          "nextNodeId": "T1_Q5"
+        },
+        {
+          "id": "B",
+          "text": "Touch the black lead to a painted hydraulic cylinder rod.",
+          "isCorrect": false,
+          "tailoredFeedback": "Hydraulic cylinders are sealed with rubber wipers and often isolated from chassis ground.",
+          "nextNodeId": "T1_Q5_REM_2"
+        }
+      ]
+    }
+  ]
+}
+{
+  "schemaVersion": "1.0.0",
+  "module": "Heavy Equipment DC Electrical Troubleshooting - Year 1 Apprentice",
+  "tier": 2,
+  "tierTitle": "Tier 2: Batteries, Starting & Charging (High-Current DC)",
+  "remedialDepth": 2,
+  "nodes": [
+    {
+      "id": "T2_Q1",
+      "tier": 2,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The 'Click, No Crank' Excavator",
+      "scenario": "An excavator with a 24V system (two 12V batteries in series) makes a single loud 'clunk' when the key is turned to START, but the engine refuses to spin. Static open-circuit voltage across the battery bank reads 25.2V.",
+      "question": "Why isn't a static voltage test enough here, and what happens to that 25.2V the moment the operator turns the key to START?",
+      "expectedAnswerSummary": "Static voltage does not measure a battery's ability to deliver high amperage under load. Under starter demand, a weak cell or corroded cable causes available voltage to plummet (below ~18V on a 24V system).",
+      "options": [
+        {
+          "id": "A",
+          "text": "25.2V is too low for a 24V system; the voltage stays at 25.2V while cranking.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. 25.2V (12.6V per battery) is a healthy static charge. The real issue is what happens when the starter demands hundreds of amps.",
+          "nextNodeId": "T2_Q1_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Static voltage doesn't test amperage capacity; under starter load, a weak battery or bad cable causes voltage to plummet.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! A battery can show 25.2V with zero load yet collapse under a 400-amp starter draw due to sulfation or high cable resistance.",
+          "nextNodeId": "T2_Q2"
+        },
+        {
+          "id": "C",
+          "text": "The alternator is draining the batteries; voltage spikes to 32V when turning the key.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Voltage never spikes higher during cranking\u2014it drops when a heavy load is applied.",
+          "nextNodeId": "T2_Q1_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The starter solenoid is stuck open; static voltage must be tested in AC Volts.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A loud 'clunk' means the solenoid plunger engaged, and heavy equipment batteries are always tested in DC Volts.",
+          "nextNodeId": "T2_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q1_REM_1",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T2_Q1",
+      "title": "Step 1 Remedial: Static Voltage vs. Cranking Load",
+      "scenario": "Think of battery voltage like water pressure in a hose with the nozzle closed. Even a pinched or clogged hose shows full pressure until you open the nozzle.",
+      "question": "When you turn the key to START, the starter motor demands 300 to 600 amps. What happens to battery voltage if the batteries are weak or corroded?",
+      "expectedAnswerSummary": "The voltage crashes/drops sharply as soon as the heavy starter load is connected.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The voltage plummets (drops sharply) under the heavy amperage demand.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Watching voltage *while cranking* (a loaded test) reveals whether the battery can actually push current.",
+          "nextNodeId": "T2_Q1_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The voltage stays completely steady at 25.2V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014even healthy batteries drop slightly during cranking, and weak batteries collapse dramatically.",
+          "nextNodeId": "T2_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q1_REM_2",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T2_Q1",
+      "title": "Step 2 Remedial: Minimum Cranking Voltage Threshold",
+      "scenario": "On a 24V heavy equipment system, healthy batteries should stay above ~19V\u201320V while cranking the engine.",
+      "question": "If battery voltage drops down to 14V when the starter solenoid clunks, what does that prove?",
+      "expectedAnswerSummary": "The batteries lack the Cold Cranking Amps (CCA) or have a high-resistance connection preventing sufficient power from spinning the starter.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The batteries cannot sustain amperage under load (weak battery or corroded cable).",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! That collapse explains why the solenoid has enough power to 'clunk' once, but not enough to spin the engine. Now retry the main scenario.",
+          "nextNodeId": "T2_Q1"
+        },
+        {
+          "id": "B",
+          "text": "The batteries are fully charged and the engine is hydro-locked.",
+          "isCorrect": false,
+          "tailoredFeedback": "If the batteries were strong and the engine were seized, voltage would still drop, but testing cranking voltage at the battery posts separates battery weakness from starter/engine faults.",
+          "nextNodeId": "T2_Q1_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q2",
+      "tier": 2,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Half-Dead 24V Bank",
+      "scenario": "After a cold night in the yard, a dozer won't crank. You disconnect the series jumper cable and measure the two 12V batteries individually: Battery A reads 12.6V, and Battery B reads 10.4V.",
+      "question": "What has happened inside Battery B, and why shouldn't you replace only Battery B while leaving older Battery A in the machine?",
+      "expectedAnswerSummary": "Battery B has one dead/shorted internal cell (~2.1V loss). Replacing only one battery in a 24V series bank causes uneven charging resistance, overcharging one battery while undercharging the other.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Battery B just needs distilled water; you can mix old and new batteries safely in 24V systems.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A drop of ~2.1V (from 12.6V to 10.4V) indicates a shorted cell, and mixing old and new batteries in series ruins the new battery.",
+          "nextNodeId": "T2_Q2_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Battery B has a shorted cell; series batteries must be replaced as a matched pair to prevent uneven charging.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Each lead-acid cell produces ~2.1V (6 cells = 12.6V). Losing one cell drops voltage to ~10.5V, and mismatched batteries in series destroy each other during charging.",
+          "nextNodeId": "T2_Q3"
+        },
+        {
+          "id": "C",
+          "text": "Battery A is overcharged; swap their positions in the battery box to balance them.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. 12.6V is normal for a fully charged 12V battery, and swapping physical positions will not repair a dead cell in Battery B.",
+          "nextNodeId": "T2_Q2_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Both batteries are good because 12.6V + 10.4V equals 23.0V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A 24V bank with one shorted cell will not deliver cranking amps and will boil the healthy battery when the alternator charges at 28V.",
+          "nextNodeId": "T2_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q2_REM_1",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T2_Q2",
+      "title": "Step 1 Remedial: Lead-Acid Battery Cell Math",
+      "scenario": "A standard 12V lead-acid battery is made of 6 internal cells wired in series. Each healthy cell produces about 2.1 Volts (6 \u00d7 2.1V = 12.6V).",
+      "question": "If one of those 6 internal cells shorts out and produces 0 Volts, what will the battery's total voltage read?",
+      "expectedAnswerSummary": "5 healthy cells \u00d7 2.1V = 10.5V (roughly 10.4V\u201310.5V).",
+      "options": [
+        {
+          "id": "A",
+          "text": "Approximately 10.5V (5 remaining cells \u00d7 2.1V).",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Seeing ~10.5V on a 12V battery is the classic signature of a single dead/shorted cell.",
+          "nextNodeId": "T2_Q2_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "0.0V because the whole battery is dead.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014a shorted cell still lets current pass through it, so the other 5 cells still add up to ~10.5V.",
+          "nextNodeId": "T2_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q2_REM_2",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T2_Q2",
+      "title": "Step 2 Remedial: Why Series Batteries Must Match",
+      "scenario": "In a 24V system, the alternator pushes 28V across both batteries together. An older battery has higher internal resistance than a brand-new battery.",
+      "question": "What happens if you pair one brand-new battery with one worn-out older battery in a 24V series bank?",
+      "expectedAnswerSummary": "The alternator regulator sees the combined bank and overcharges one battery while undercharging the other, rapidly ruining the new battery.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Uneven internal resistance causes improper charging, rapidly ruining the new battery.",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Always replace series-connected batteries as a matched pair with identical CCA ratings. Now retry the main scenario.",
+          "nextNodeId": "T2_Q2"
+        },
+        {
+          "id": "B",
+          "text": "The new battery automatically recharges and repairs the old battery.",
+          "isCorrect": false,
+          "tailoredFeedback": "Batteries cannot repair worn plates in another battery\u2014instead, the weak battery drags the new one down.",
+          "nextNodeId": "T2_Q2_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q3",
+      "tier": 2,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Voltage Drop on the Ground Side",
+      "scenario": "While cranking a 12V backhoe, you place your red DMM lead directly on the starter motor's metal housing and your black DMM lead directly on the battery negative (-) post. Your meter reads 1.8V DC during cranking.",
+      "question": "What does this 1.8V reading prove, and what is the maximum acceptable voltage drop on the ground side of a 12V cranking circuit?",
+      "expectedAnswerSummary": "It proves excessive resistance in the cranking ground return path (loose engine ground strap or corroded terminal). Maximum acceptable ground-side voltage drop on a 12V cranking circuit is 0.2V.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The starter ground path is healthy; maximum acceptable drop is 2.5V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. 1.8V is nine times higher than the allowable limit, stealing power right out of the starter motor.",
+          "nextNodeId": "T2_Q3_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Severe resistance exists in the ground path (bad engine strap or cable); maximum acceptable drop is 0.2V.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Any voltage reading above 0.2V between the starter case and battery negative means current is struggling to return through a corroded strap or loose bolt.",
+          "nextNodeId": "T2_Q4"
+        },
+        {
+          "id": "C",
+          "text": "The positive battery cable is broken; maximum acceptable drop is 0.0V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Your leads are placed on the negative/ground side of the circuit (starter case to battery negative), not the positive cable.",
+          "nextNodeId": "T2_Q3_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The alternator is backfeeding; maximum acceptable drop is 1.5V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The engine isn't even running yet\u2014this test is performed while cranking.",
+          "nextNodeId": "T2_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q3_REM_1",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T2_Q3",
+      "title": "Step 1 Remedial: What Voltage Drop Measures",
+      "scenario": "Think of a ground cable as a highway returning electricity from the starter back to the battery negative post. In a perfect wire with zero resistance, there is 0.0V difference from one end to the other.",
+      "question": "If you measure 1.8V between the two ends of that ground path while cranking, what is causing that 1.8V difference?",
+      "expectedAnswerSummary": "Unwanted resistance (rust, paint, or a loose engine-to-frame ground strap) is blocking current flow.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Unwanted resistance (corrosion or loose ground strap) is restricting current flow.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Voltage drop only appears when current tries to push past a restriction.",
+          "nextNodeId": "T2_Q3_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The ground cable is completely clean and oversized.",
+          "isCorrect": false,
+          "tailoredFeedback": "A clean, oversized cable would read close to 0.0V\u20130.1V, not 1.8V.",
+          "nextNodeId": "T2_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q3_REM_2",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T2_Q3",
+      "title": "Step 2 Remedial: Cranking Voltage Drop Spec Limits",
+      "scenario": "On a 12V cranking system, technicians use the '0.2V Rule': max 0.2V drop on the positive cable, max 0.2V drop on the ground path, and max 0.1V across the solenoid (0.5V total).",
+      "question": "According to the 0.2V rule, how much voltage drop is allowed on the ground side of a 12V starter circuit?",
+      "expectedAnswerSummary": "0.2V maximum.",
+      "options": [
+        {
+          "id": "A",
+          "text": "0.2V maximum.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Remember: 0.2V positive + 0.2V ground + 0.1V solenoid = 0.5V max total for 12V systems (double those numbers for 24V). Now retry the main scenario.",
+          "nextNodeId": "T2_Q3"
+        },
+        {
+          "id": "B",
+          "text": "2.0V maximum.",
+          "isCorrect": false,
+          "tailoredFeedback": "2.0V is ten times too high\u2014that much loss will cause slow cranking or solenoid chatter.",
+          "nextNodeId": "T2_Q3_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q4",
+      "tier": 2,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Overcharging Alternator",
+      "scenario": "An operator reports that a wheel loader is boiling electrolyte out of the batteries and repeatedly blowing halogen headlight bulbs. With the engine at high idle, you measure 31.5V across the 24V battery bank.",
+      "question": "Which component has failed, and why is operating the machine in this condition dangerous to the rest of the equipment?",
+      "expectedAnswerSummary": "The alternator's voltage regulator has failed (stuck full-field). Over-voltage causes batteries to off-gas explosive hydrogen and can permanently fry expensive ECMs.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The starter solenoid is stuck; it will drain the fuel tank.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The starter does not generate charging voltage\u201431.5V comes from an uncontrolled alternator.",
+          "nextNodeId": "T2_Q4_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "The alternator voltage regulator failed; over-voltage produces explosive hydrogen gas and can fry expensive ECMs.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Normal 24V charging is 27.5V\u201328.5V. At 31.5V, the regulator has lost control of rotor field current, endangering both batteries and onboard computers.",
+          "nextNodeId": "T2_Q5"
+        },
+        {
+          "id": "C",
+          "text": "The battery disconnect switch is corroded; it will cause the engine to stall.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A corroded disconnect switch causes undercharging or no-crank issues, not 31.5V overcharging.",
+          "nextNodeId": "T2_Q4_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "31.5V is normal at high idle for a 24V heavy-duty alternator.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Normal charging voltage for a 24V system is 27.5V to 28.5V. Anything over 29.5V indicates an overcharging fault.",
+          "nextNodeId": "T2_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q4_REM_1",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T2_Q4",
+      "title": "Step 1 Remedial: Normal vs. Overcharging Voltage",
+      "scenario": "A 12V system charges at roughly 13.8V\u201314.4V. Double that for a 24V system: normal charging voltage is 27.5V to 28.5V.",
+      "question": "Which part inside the alternator is responsible for capping charging voltage at ~28.0V so it doesn't climb above 31V?",
+      "expectedAnswerSummary": "The voltage regulator controls field current to cap alternator output at ~28.0V.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The voltage regulator.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! When the regulator shorts internally, the alternator runs 'full-field' and voltage climbs uncontrollably with engine RPM.",
+          "nextNodeId": "T2_Q4_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The cooling fan pulley.",
+          "isCorrect": false,
+          "tailoredFeedback": "The pulley spins the rotor mechanically, while the electronic voltage regulator controls electrical output.",
+          "nextNodeId": "T2_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q4_REM_2",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T2_Q4",
+      "title": "Step 2 Remedial: Hazards of Over-Voltage",
+      "scenario": "Pushing 31.5V into a 24V system forces excessive current into every connected battery and electronic module.",
+      "question": "What are the two major hazards of running equipment at 31.5V?",
+      "expectedAnswerSummary": "Boiling batteries release explosive hydrogen gas, and excessive voltage destroys sensitive ECMs and sensors.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Batteries boil off explosive hydrogen gas and sensitive ECMs/electronics can burn out.",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Shut down an overcharging machine immediately to prevent battery explosion or ECM damage. Now retry the main scenario.",
+          "nextNodeId": "T2_Q4"
+        },
+        {
+          "id": "B",
+          "text": "The batteries freeze solid and the starter engages while driving.",
+          "isCorrect": false,
+          "tailoredFeedback": "Overcharging overheats and boils batteries rather than freezing them.",
+          "nextNodeId": "T2_Q4_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q5",
+      "tier": 2,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Dead Alternator That Tested 'Good'",
+      "scenario": "A loader's battery warning light stays on, and system voltage is only 24.1V with the engine running. An apprentice checks the thick main output stud (B+) on the back of the alternator, reads 24.1V, and declares the wiring fine and the alternator bad.",
+      "question": "What vital circuit on the alternator did the apprentice forget to check before condemning it?",
+      "expectedAnswerSummary": "The excitation (ignition / turn-on) wire. Without 24V from the key switch to magnetize the rotor field, the alternator cannot begin charging.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The tachometer signal wire; without it the alternator spins backward.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The tachometer wire is an output signal sent *from* the alternator to the dash, not a turn-on input.",
+          "nextNodeId": "T2_Q5_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "The excitation (ignition) wire; without switched 24V to energize the rotor field, the alternator won't turn on.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Seeing 24.1V on the B+ stud just means you are reading battery voltage through the main charging cable\u2014you must check the excitation pin to see if the alternator is being told to charge.",
+          "nextNodeId": "TIER_2_COMPLETE"
+        },
+        {
+          "id": "C",
+          "text": "The engine oil pressure switch; it blocks alternator ground.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. While some older machines use an oil pressure switch in the indicator lamp circuit, the alternator ground is through its mounting bracket or dedicated ground stud.",
+          "nextNodeId": "T2_Q5_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The starter relay coil; it supplies AC current to the alternator.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The starter relay only operates during engine cranking and plays no role in charging.",
+          "nextNodeId": "T2_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q5_REM_1",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T2_Q5",
+      "title": "Step 1 Remedial: Why the B+ Stud Always Shows Battery Voltage",
+      "scenario": "The thick red cable on the alternator's main output stud (B+) bolts straight to the battery positive terminal.",
+      "question": "Even with the engine completely OFF, why does touching a voltmeter to the alternator's B+ stud read 24.1V?",
+      "expectedAnswerSummary": "Because the B+ stud is wired directly to the battery, so you are simply reading static battery voltage.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Because the B+ stud is connected directly to the battery\u2014you are just reading battery voltage.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Reading battery voltage at B+ only proves the main charge cable isn't broken\u2014it doesn't mean the alternator is charging.",
+          "nextNodeId": "T2_Q5_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "Because the alternator generates 24.1V even when the engine is stopped.",
+          "isCorrect": false,
+          "tailoredFeedback": "An alternator cannot generate electricity unless the engine belt is spinning it.",
+          "nextNodeId": "T2_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T2_Q5_REM_2",
+      "tier": 2,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T2_Q5",
+      "title": "Step 2 Remedial: Turning On the Alternator Field",
+      "scenario": "Most alternators do not use permanent magnets\u2014they use an electromagnet (the rotor) that needs initial power from the key switch to create a magnetic field.",
+      "question": "What is the small key-switched wire plugged into the back of the alternator called?",
+      "expectedAnswerSummary": "The excitation (or ignition) wire.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The excitation (ignition) wire.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! A blown dash fuse or broken excitation wire will stop a perfectly good alternator from charging. Now retry the main scenario.",
+          "nextNodeId": "T2_Q5"
+        },
+        {
+          "id": "B",
+          "text": "The glow plug feed wire.",
+          "isCorrect": false,
+          "tailoredFeedback": "Glow plugs are intake/cylinder pre-heaters\u2014the alternator turn-on lead is the excitation wire.",
+          "nextNodeId": "T2_Q5_REM_2"
+        }
+      ]
+    }
+  ]
+}
+{
+  "schemaVersion": "1.0.0",
+  "module": "Heavy Equipment DC Electrical Troubleshooting - Year 1 Apprentice",
+  "tier": 3,
+  "tierTitle": "Tier 3: Relays, Switches & Solenoids (Control vs. Load)",
+  "remedialDepth": 2,
+  "nodes": [
+    {
+      "id": "T3_Q1",
+      "tier": 3,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Silent Relay",
+      "scenario": "A hydraulic oil cooler fan won't run. You locate the 4-pin ISO relay, pull it out, and probe the fuse-box socket with the fan commanded ON: Pin 30 reads 24.2V, Pin 86 reads 24.2V, Pin 85 shows 0.0V (verified good ground), and Pin 87 leads out to the fan motor.",
+      "question": "Based on your socket measurements, where is the fault located?",
+      "expectedAnswerSummary": "The relay itself is faulty. Pins 85 and 86 confirm the control circuit is energized, and Pin 30 confirms main load power is waiting at the relay.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The cab fan switch or ECM control wire is open.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Pin 86 has 24.2V and Pin 85 has a verified ground\u2014proving the cab switch and control circuit are working properly.",
+          "nextNodeId": "T3_Q1_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "The relay itself has failed internally and needs replacement.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! You verified control power (86), control ground (85), and main load supply (30) right at the socket\u2014meaning the relay isn't closing to send power to Pin 87.",
+          "nextNodeId": "T3_Q2"
+        },
+        {
+          "id": "C",
+          "text": "The main battery fuse feeding Pin 30 is blown.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. You already measured 24.2V at Pin 30, proving the main power supply fuse is intact.",
+          "nextNodeId": "T3_Q1_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The cooling fan motor is seized.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Even if the fan motor were seized, a healthy relay would still click when Pins 85 and 86 are energized.",
+          "nextNodeId": "T3_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q1_REM_1",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T3_Q1",
+      "title": "Step 1 Remedial: ISO Relay Pin Functions",
+      "scenario": "A standard 4-pin ISO relay has two sides: the low-current electromagnetic coil (Pins 85 & 86) and the high-current switch contacts (Pins 30 & 87).",
+      "question": "Which two pins energize the internal electromagnet to pull the relay switch closed?",
+      "expectedAnswerSummary": "Pins 85 and 86 (one receives power, the other connects to ground).",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pins 85 and 86 (the control coil).",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! When 85 and 86 have power and ground, the internal coil becomes a magnet and clicks the switch closed.",
+          "nextNodeId": "T3_Q1_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "Pins 30 and 87 (the load contacts).",
+          "isCorrect": false,
+          "tailoredFeedback": "Not quite\u2014Pins 30 and 87 are the heavy switch contacts that carry power to the fan once the coil turns on.",
+          "nextNodeId": "T3_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q1_REM_2",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T3_Q1",
+      "title": "Step 2 Remedial: Diagnosing at the Relay Socket",
+      "scenario": "You pull a relay out and test the empty socket: Pin 86 has 24V, Pin 85 has good ground, and Pin 30 has 24V waiting.",
+      "question": "Since all three inputs at the socket are confirmed good, why doesn't power reach Pin 87 when you plug the relay back in?",
+      "expectedAnswerSummary": "The relay's internal coil is open or its internal switch contacts are burned, so the relay itself is bad.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The relay itself is defective (broken internal coil or burned contacts).",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! You proved the truck's wiring is delivering everything the relay needs. Now retry the main scenario.",
+          "nextNodeId": "T3_Q1"
+        },
+        {
+          "id": "B",
+          "text": "The cab switch is broken.",
+          "isCorrect": false,
+          "tailoredFeedback": "If the cab switch were broken, Pin 86 would read 0V instead of 24V.",
+          "nextNodeId": "T3_Q1_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q2",
+      "tier": 3,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Clicking Relay That Doesn't Work",
+      "scenario": "You command an excavator's hydraulic quick-coupler to unlock. You feel and hear the relay click loudly, and back-probing Pin 87 with the relay plugged in shows 24.1V leaving the relay. However, the solenoid out on the boom never activates.",
+      "question": "What are the two most likely faults remaining in this circuit?",
+      "expectedAnswerSummary": "An open power wire between relay Pin 87 and the boom solenoid, or a bad ground/open coil at the boom solenoid itself.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A blown control fuse or broken cab unlock switch.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The relay is clicking and outputting 24.1V on Pin 87, proving the cab switch and control fuse are working.",
+          "nextNodeId": "T3_Q2_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "An open wire between Pin 87 and the boom solenoid, or a bad ground/open coil at the solenoid.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Since 24.1V is confirmed leaving Pin 87 under load, the fault must lie downstream between Pin 87, the solenoid, and ground.",
+          "nextNodeId": "T3_Q3"
+        },
+        {
+          "id": "C",
+          "text": "Pin 30 has lost battery power.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Pin 87 gets its power directly from Pin 30\u2014so having 24.1V at Pin 87 proves Pin 30 is powered.",
+          "nextNodeId": "T3_Q2_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The alternator is undercharging the batteries.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. 24.1V is plenty of voltage to energize a 24V hydraulic solenoid.",
+          "nextNodeId": "T3_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q2_REM_1",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T3_Q2",
+      "title": "Step 1 Remedial: Splitting the Circuit at Pin 87",
+      "scenario": "A relay divides a circuit into two halves: everything BEFORE Pin 87 (cab switch, fuses, relay) and everything AFTER Pin 87 (harness to the boom, solenoid coil, and solenoid ground).",
+      "question": "If you measure 24.1V right at Pin 87 while the relay is clicked ON, which half of the circuit is proven good?",
+      "expectedAnswerSummary": "Everything before Pin 87 (the cab switch, control circuit, main power feed, and the relay itself) is proven good.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Everything upstream before Pin 87 is proven good.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Measuring full voltage at Pin 87 lets you ignore the cab and fuse box and focus strictly on the wire going out to the solenoid.",
+          "nextNodeId": "T3_Q2_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The boom solenoid ground wire is proven good.",
+          "isCorrect": false,
+          "tailoredFeedback": "Not yet\u2014voltage at Pin 87 only proves power is leaving the relay, not that it reaches the solenoid or returns to ground.",
+          "nextNodeId": "T3_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q2_REM_2",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T3_Q2",
+      "title": "Step 2 Remedial: Downstream Load Failures",
+      "scenario": "Power is leaving Pin 87, traveling down the boom harness, through the solenoid coil, and out the solenoid's ground wire to the frame.",
+      "question": "If the solenoid doesn't magnetize even though Pin 87 has 24V, what could stop current from flowing through the solenoid?",
+      "expectedAnswerSummary": "A broken power wire on the boom, an open solenoid coil, or a broken ground wire at the solenoid.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A broken boom harness wire, open solenoid coil, or bad solenoid ground.",
+          "isCorrect": true,
+          "tailoredFeedback": "Exactly right! Boom harnesses flex constantly and are prone to broken wires. Now retry the main scenario.",
+          "nextNodeId": "T3_Q2"
+        },
+        {
+          "id": "B",
+          "text": "The relay coil is burned out.",
+          "isCorrect": false,
+          "tailoredFeedback": "Remember, the relay clicked and sent 24V out of Pin 87, so the relay is working fine.",
+          "nextNodeId": "T3_Q2_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q3",
+      "tier": 3,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Ground-Side Switched Mystery",
+      "scenario": "You are testing a 2-wire fuel shutoff solenoid with the key ON (engine not running). You probe both wires at the solenoid plug to chassis ground and measure 24.0V on Wire A AND 24.0V on Wire B. An apprentice claims the solenoid is shorted internally.",
+      "question": "Why is reading 24.0V on both wires completely normal in a ground-side switched circuit when the switch/ECM is OFF?",
+      "expectedAnswerSummary": "Because the ECM/switch hasn't grounded Wire B yet, no current flows through the coil. Without current flow, there is zero voltage drop across the coil, so 24V sits waiting on both sides.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The apprentice is right; a good solenoid always drops 24V to 0V even when unplugged from ground.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Voltage only drops across a load when current is actively flowing through a complete circuit to ground.",
+          "nextNodeId": "T3_Q3_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "With the ground-side switch open, no current flows\u2014so there is no voltage drop across the coil and 24V sits on both sides.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Heavy equipment ECMs frequently switch the ground side. Until the ECM pulls Wire B to ground, full battery voltage passes straight through the idle coil to your meter.",
+          "nextNodeId": "T3_Q4"
+        },
+        {
+          "id": "C",
+          "text": "The solenoid is getting power from two separate fuses at once.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Power enters from one fuse on Wire A, passes through the copper winding, and waits at Wire B for the ECM to provide a ground.",
+          "nextNodeId": "T3_Q3_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Your multimeter leads are plugged into the wrong jacks.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Reading 24.0V on both pins of an ungrounded coil is a textbook normal reading.",
+          "nextNodeId": "T3_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q3_REM_1",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T3_Q3",
+      "title": "Step 1 Remedial: What is Ground-Side Switching?",
+      "scenario": "In a ground-side switched circuit, turning the key ON sends constant 24V power directly to one side of the solenoid. The ECM turns the solenoid ON and OFF by connecting or disconnecting the ground wire.",
+      "question": "When the ECM wants the solenoid to stay OFF, what does it do to the ground wire?",
+      "expectedAnswerSummary": "It leaves the ground path OPEN (disconnected), stopping current flow.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It leaves the ground wire OPEN (disconnected) so no current can flow.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! No ground connection means no current flow\u2014and no magnetic pull in the solenoid.",
+          "nextNodeId": "T3_Q3_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "It sends a second 24V power feed up the ground wire.",
+          "isCorrect": false,
+          "tailoredFeedback": "The ECM doesn't push 24V up the wire\u2014it simply opens an internal transistor switch so the wire isn't connected to ground.",
+          "nextNodeId": "T3_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q3_REM_2",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T3_Q3",
+      "title": "Step 2 Remedial: Voltage Without Current Flow",
+      "scenario": "Think of a garden hose filled with water at 50 PSI, but the nozzle at the end is shut tight. Because no water is flowing, the pressure is 50 PSI at the faucet AND 50 PSI right behind the nozzle.",
+      "question": "Similarly, when 24V enters a copper solenoid coil and stops at an open ECM switch, what voltage will you measure on the wire between the coil and the ECM?",
+      "expectedAnswerSummary": "24.0V, because without current flow there is zero voltage drop across the coil.",
+      "options": [
+        {
+          "id": "A",
+          "text": "24.0V\u2014the exact same voltage waiting behind the open switch.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Once the ECM grounds that wire, current flows and that pin drops close to 0V. Now retry the main scenario.",
+          "nextNodeId": "T3_Q3"
+        },
+        {
+          "id": "B",
+          "text": "0.0V because the coil uses up all the voltage even when OFF.",
+          "isCorrect": false,
+          "tailoredFeedback": "A coil only consumes (drops) voltage when current is actively flowing through it to ground.",
+          "nextNodeId": "T3_Q3_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q4",
+      "tier": 3,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Normally Open vs. Normally Closed Safety Switches",
+      "scenario": "A backhoe loader won't crank. Looking at the schematic, the starter relay control circuit passes through two safety switches in series: a Neutral Safety Switch drawn as Normally Open (NO), and an Emergency Stop button drawn as Normally Closed (NC).",
+      "question": "For the machine to crank normally, what physical state must both switches be in when the operator turns the key?",
+      "expectedAnswerSummary": "Both switches must be CLOSED to complete the circuit: the shifter physically holds the NO Neutral switch closed, and the unpressed NC E-Stop remains closed.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The Neutral switch must be OPEN and the E-Stop must be OPEN.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. If either switch in a series safety chain is open, electricity stops and the starter relay cannot engage.",
+          "nextNodeId": "T3_Q4_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Both must be CLOSED: placing the shifter in Neutral holds the NO switch closed, while the unpressed NC E-Stop stays closed.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Schematics draw switches 'at rest' (shifter out of neutral, E-Stop unpressed). Putting the machine in Neutral closes the NO switch so current flows through both.",
+          "nextNodeId": "T3_Q5"
+        },
+        {
+          "id": "C",
+          "text": "The operator must press and hold the E-Stop button while cranking.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Pressing a Normally Closed (NC) E-Stop opens the contacts and kills power to the starter.",
+          "nextNodeId": "T3_Q4_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Safety switches are always wired in parallel so either one can stay open.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Safety interlocks are wired in series so that EVERY safety condition must be satisfied before cranking.",
+          "nextNodeId": "T3_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q4_REM_1",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T3_Q4",
+      "title": "Step 1 Remedial: What 'Normally' Means on a Schematic",
+      "scenario": "On electrical schematics, 'Normally Open (NO)' and 'Normally Closed (NC)' describe how a switch sits on a parts shelf with nothing pushing or activating it.",
+      "question": "If an Emergency Stop button is drawn as Normally Closed (NC) on a schematic, is electricity allowed to pass through it when nobody is touching it?",
+      "expectedAnswerSummary": "Yes\u2014Normally Closed means the internal bridge is touching (closed) at rest, allowing current to flow until someone pushes the button.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes\u2014its contacts are touching (closed) at rest until someone presses it.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Pushing an NC E-Stop breaks the connection open to shut down the machine.",
+          "nextNodeId": "T3_Q4_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "No\u2014'Closed' means the gate is locked and blocks electricity.",
+          "isCorrect": false,
+          "tailoredFeedback": "Careful with terminology: in electrical circuits, a CLOSED switch means the bridge is down and electricity flows; an OPEN switch means the bridge is up and electricity stops.",
+          "nextNodeId": "T3_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q4_REM_2",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T3_Q4",
+      "title": "Step 2 Remedial: Series Safety Interlocks",
+      "scenario": "To start an engine, power must pass through BOTH the Neutral switch AND the E-Stop switch in a single series line.",
+      "question": "If the Neutral switch is Normally Open (NO) when the shifter is in gear, what happens when you move the shifter into Neutral?",
+      "expectedAnswerSummary": "The shift linkage pushes the Neutral switch CLOSED so power can pass through to the starter relay.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The shifter linkage pushes the NO switch CLOSED so current can pass.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Now both switches in the series line are closed, letting the machine crank. Retry the main scenario.",
+          "nextNodeId": "T3_Q4"
+        },
+        {
+          "id": "B",
+          "text": "The switch stays open so the engine cannot start in Neutral.",
+          "isCorrect": false,
+          "tailoredFeedback": "A Neutral Safety Switch is designed to close specifically when the transmission is in Neutral.",
+          "nextNodeId": "T3_Q4_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q5",
+      "tier": 3,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The Backfeeding Taillight",
+      "scenario": "Whenever the operator presses the brake pedal on an articulated dump truck, the front cab clearance lights dimly illuminate at the exact same time\u2014even with the headlight switch turned OFF.",
+      "question": "What classic electrical fault causes one circuit to backfeed into a completely separate lighting circuit?",
+      "expectedAnswerSummary": "A bad or broken ground on a shared dual-filament rear light assembly, forcing brake light current to flow backward through the marker/clearance light circuit to find ground.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A bad ground on a rear dual-filament taillight housing, causing brake current to backfeed through the marker circuit.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! When a dual-filament bulb (brake + taillight) loses its ground, 24V from the brake filament travels backward through the taillight filament and up the clearance light wire to find ground through the front bulbs.",
+          "nextNodeId": "TIER_3_COMPLETE"
+        },
+        {
+          "id": "B",
+          "text": "The alternator diodes have failed and are sending AC voltage to the brake switch.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Failed alternator diodes cause AC ripple across the whole system, not brake-pedal-triggered clearance lights.",
+          "nextNodeId": "T3_Q5_REM_1"
+        },
+        {
+          "id": "C",
+          "text": "The brake light fuse is rated too high (30A instead of 15A).",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Fuse amperage ratings only determine when a fuse melts\u2014they never route power into separate lighting circuits.",
+          "nextNodeId": "T3_Q5_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "An open wire between the battery and the starter solenoid.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The starter circuit has no connection to the brake and marker light housings.",
+          "nextNodeId": "T3_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q5_REM_1",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T3_Q5",
+      "title": "Step 1 Remedial: Shared Grounds in Dual-Filament Bulbs",
+      "scenario": "A rear stop/tail lamp has two filaments inside one glass bulb: one bright filament for the brake light, and one dimmer filament for the taillight/clearance circuit. Both filaments share ONE common ground wire.",
+      "question": "If that single shared ground wire rusts off the frame, where does electricity go when you press the brake pedal?",
+      "expectedAnswerSummary": "Electricity seeks any alternate path to ground\u2014flowing backward through the connected taillight filament into the clearance light wiring.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It flows backward through the taillight filament into the clearance light circuit to find a ground elsewhere.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Electricity always looks for a path back to battery negative\u2014if its normal ground breaks, it backfeeds through neighboring wires.",
+          "nextNodeId": "T3_Q5_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "It stops completely and no lights anywhere on the truck will glow.",
+          "isCorrect": false,
+          "tailoredFeedback": "Because the two filaments share a common base inside the bulb, power can jump from the brake filament into the marker light wire.",
+          "nextNodeId": "T3_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T3_Q5_REM_2",
+      "tier": 3,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T3_Q5",
+      "title": "Step 2 Remedial: Why Backfed Lights Glow Dimly",
+      "scenario": "When brake light power backfeeds through two bulbs in series (rear taillight filament -> front clearance light bulb -> front ground), two loads are sharing the voltage.",
+      "question": "Whenever weird, dim cross-lighting happens when pressing brakes or turn signals, what should a technician inspect first?",
+      "expectedAnswerSummary": "Clean and test the ground connections at the rear light housings.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inspect and clean the ground wires/studs at the rear taillight housings.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! 95% of weird lighting backfeeds come down to a corroded ground at a lamp housing. Now retry the main scenario.",
+          "nextNodeId": "T3_Q5"
+        },
+        {
+          "id": "B",
+          "text": "Replace the brake pedal switch and battery.",
+          "isCorrect": false,
+          "tailoredFeedback": "The brake switch is doing its job sending power\u2014the problem is that the power can't get to ground at the rear lamp.",
+          "nextNodeId": "T3_Q5_REM_2"
+        }
+      ]
+    }
+  ]
+}
+{
+  "schemaVersion": "1.0.0",
+  "module": "Heavy Equipment DC Electrical Troubleshooting - Year 1 Apprentice",
+  "tier": 4,
+  "tierTitle": "Tier 4: Heavy Equipment Real-World Diagnostics (Applied Logic)",
+  "remedialDepth": 2,
+  "nodes": [
+    {
+      "id": "T4_Q1",
+      "tier": 4,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "The 'Green Crusties' Intermittent Fault",
+      "scenario": "An excavator boom sensor throws an intermittent fault code every time it rains or gets pressure-washed, then operates normally once the machine dries out.",
+      "question": "What likely damaged the wiring harness, and why does water trigger the fault code?",
+      "expectedAnswerSummary": "A nick or probe puncture in the wire insulation allowed moisture inside, creating green copper corrosion ('green crusties') and a conductive water bridge to ground or an adjacent wire that skews the sensor signal.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The hydraulic oil is overheating in the rain; flush the hydraulic tank.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Rain cools the exterior of the machine\u2014intermittent wet-weather sensor codes point directly to breached wiring insulation.",
+          "nextNodeId": "T4_Q1_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Breached insulation (chafing or probe puncture) let water bridge the signal wire to ground or another circuit.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Piercing insulation with a test light or letting a harness rub on steel allows moisture to wick inside, corroding copper strands and creating a false path when wet.",
+          "nextNodeId": "T4_Q2"
+        },
+        {
+          "id": "C",
+          "text": "The alternator belt slips in wet weather, causing the sensor to lose power.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A slipping alternator belt would drop system-wide charging voltage rather than isolating a single boom sensor.",
+          "nextNodeId": "T4_Q1_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The sensor's internal magnet weakens when cold water hits it.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Sealed heavy-duty sensors are built to handle cold water unless their connector seal or wire jacket has been compromised.",
+          "nextNodeId": "T4_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q1_REM_1",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T4_Q1",
+      "title": "Step 1 Remedial: Why Piercing Wire Insulation is Dangerous",
+      "scenario": "Heavy equipment works in mud, road salt, and high-pressure wash bays. Whenever a technician pokes a sharp test light through wire insulation\u2014or a zip-tie rubs through the jacket\u2014the copper inside is exposed.",
+      "question": "What happens to exposed copper wire strands when moisture gets under the plastic insulation?",
+      "expectedAnswerSummary": "Moisture wicks along the strands via capillary action, forming green copper oxide ('green crusties') that eats away the wire and conducts stray electricity.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Moisture wicks inside and forms green corrosion ('green crusties') that rots the copper.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Always back-probe connectors from the rear seal rather than piercing wire insulation.",
+          "nextNodeId": "T4_Q1_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The plastic insulation automatically seals itself back up around the hole.",
+          "isCorrect": false,
+          "tailoredFeedback": "Wire insulation never self-heals\u2014even a pinhole lets water enter and stay trapped inside.",
+          "nextNodeId": "T4_Q1_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q1_REM_2",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T4_Q1",
+      "title": "Step 2 Remedial: How Dirty Water Affects Sensor Signals",
+      "scenario": "Dirty wash water or rain mixed with road grime conducts electricity. Low-current 5V sensor signals are very sensitive to tiny leaks to ground.",
+      "question": "When dirty water bridges a damaged sensor wire to the steel boom frame, what happens to the signal voltage seen by the ECM?",
+      "expectedAnswerSummary": "The water leaks voltage to ground, skewing the signal out of normal range until the harness dries out.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It creates a high-resistance leak to ground, skewing the sensor voltage until it dries.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! That's why wet-weather codes vanish after drying out. Now retry the main scenario.",
+          "nextNodeId": "T4_Q1"
+        },
+        {
+          "id": "B",
+          "text": "It boosts the 5V sensor signal up to 24V.",
+          "isCorrect": false,
+          "tailoredFeedback": "Water touching the machine frame pulls voltage down toward ground (0V) rather than boosting it to 24V.",
+          "nextNodeId": "T4_Q1_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q2",
+      "tier": 4,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Hydraulic vs. Electrical Solenoid Failure",
+      "scenario": "A wheel loader's lift arm won't raise. You unplug the raise solenoid on the main hydraulic control valve and measure 24.2V at the harness plug while pulling the joystick. You plug it back in, hold a steel screwdriver tip near the solenoid retaining nut while pulling the joystick, and feel a strong magnetic pull.",
+      "question": "Is the root cause electrical or mechanical/hydraulic, and what is your logical next step?",
+      "expectedAnswerSummary": "The root cause is mechanical/hydraulic. Power, ground, and electromagnetic coil pull are all verified good\u2014meaning the hydraulic spool inside the valve cartridge is physically stuck or jammed with debris.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Electrical; replace the joystick sensor in the cab.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The joystick is already commanding the ECM to send 24.2V all the way down to the valve coil.",
+          "nextNodeId": "T4_Q2_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Mechanical/hydraulic; remove and inspect the hydraulic valve cartridge for a stuck spool or debris.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Feeling strong magnetic pull on the solenoid coil proves power, ground, and the electrical winding are all working\u2014the failure is inside the hydraulic valve.",
+          "nextNodeId": "T4_Q3"
+        },
+        {
+          "id": "C",
+          "text": "Electrical; the solenoid coil is burned open and must be replaced.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. An open solenoid coil cannot produce a magnetic field\u2014feeling strong magnetic pull proves the coil is intact.",
+          "nextNodeId": "T4_Q2_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Electrical; cut the solenoid ground wire and splice it to the starter.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The solenoid already has a working ground path, or else it could not generate magnetic pull.",
+          "nextNodeId": "T4_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q2_REM_1",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T4_Q2",
+      "title": "Step 1 Remedial: How an Electro-Hydraulic Solenoid Works",
+      "scenario": "An electro-hydraulic valve has two halves: an electrical coil on the outside that turns into a magnet, and a steel hydraulic spool on the inside that slides to direct oil.",
+      "question": "If you hold a steel screwdriver against the outside of the solenoid and feel strong magnetic pull when activated, what does that prove about the electrical side?",
+      "expectedAnswerSummary": "It proves current is flowing through the coil\u2014meaning power, ground, and the solenoid winding are all working.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Power, ground, and the solenoid's electrical coil are all working properly.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! You cannot create a strong magnetic field without proper current flow through the coil.",
+          "nextNodeId": "T4_Q2_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "The electrical coil is broken inside and needs replacement.",
+          "isCorrect": false,
+          "tailoredFeedback": "A broken coil has zero current flow and zero magnetism.",
+          "nextNodeId": "T4_Q2_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q2_REM_2",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T4_Q2",
+      "title": "Step 2 Remedial: Crossing from Electrical to Hydraulic",
+      "scenario": "The electromagnet is pulling hard, yet hydraulic oil isn't moving the lift cylinder.",
+      "question": "Since the electrical magnet is working, what is preventing the valve from shifting oil?",
+      "expectedAnswerSummary": "A mechanical or hydraulic issue\u2014such as a physically stuck valve spool, metal debris in the cartridge, or missing pilot hydraulic pressure.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A stuck valve spool, debris in the cartridge, or low hydraulic pilot pressure.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Knowing when to stop chasing wires and pull a hydraulic cartridge saves hours of wasted troubleshooting. Now retry the main scenario.",
+          "nextNodeId": "T4_Q2"
+        },
+        {
+          "id": "B",
+          "text": "A blown fuse in the cab fuse panel.",
+          "isCorrect": false,
+          "tailoredFeedback": "Remember, we already verified 24.2V and strong magnetism right at the valve.",
+          "nextNodeId": "T4_Q2_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q3",
+      "tier": 4,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Welder's Mistake",
+      "scenario": "A field welder just finished hard-facing a bucket on an excavator. When the operator climbs in to move the machine, the dash display monitor is completely dead and the engine won't crank. The batteries still read 25.2V.",
+      "question": "What critical prep steps did the welder skip, and what likely happened?",
+      "expectedAnswerSummary": "They failed to isolate the batteries (disconnect negative cable/master switch) and failed to place the welding ground clamp directly on the bucket\u2014allowing high welding amperage to travel through the machine frame and fry ECMs or main fuses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "They forgot to drain the engine oil; the oil level sensor locked out the starter.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Draining engine oil is never part of welding prep, and an oil sensor wouldn't kill the dash monitor.",
+          "nextNodeId": "T4_Q3_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "They failed to disconnect the batteries/ECMs and ground directly to the bucket, sending stray welding current through sensitive electronics.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Welding current seeks the path of least resistance back to the welder\u2014if grounded poorly without isolating the batteries, hundreds of amps will surge through wiring harnesses and destroy ECMs.",
+          "nextNodeId": "T4_Q4"
+        },
+        {
+          "id": "C",
+          "text": "They welded with the headlights turned on, draining the alternator.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The batteries still read a full 25.2V, proving they aren't drained.",
+          "nextNodeId": "T4_Q3_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Heat from the bucket melted the starter motor inside the engine compartment.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The bucket is at the end of the boom/stick, far away from the engine compartment's physical heat.",
+          "nextNodeId": "T4_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q3_REM_1",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T4_Q3",
+      "title": "Step 1 Remedial: Path of Stray Welding Current",
+      "scenario": "An arc welder pushes 150 to 300+ amps through the steel work-piece. If the welder's ground clamp is attached to the rear counterweight instead of directly to the bucket being welded, electricity must travel through the entire machine.",
+      "question": "What happens when high welding amperage travels across hydraulic cylinder pins, swing bearings, and ground straps connected to ECMs?",
+      "expectedAnswerSummary": "It arcs across bearings and surges through low-current ECM ground wires, destroying onboard computers and main fuses.",
+      "options": [
+        {
+          "id": "A",
+          "text": "It surges through wiring harnesses and ground straps, frying expensive ECMs and main fuses.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! High-frequency or high-amperage welding current will instantly destroy delicate circuit boards.",
+          "nextNodeId": "T4_Q3_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "It safely recharges the machine's batteries faster.",
+          "isCorrect": false,
+          "tailoredFeedback": "Welding current is unregulated and destructive\u2014it will never safely charge a machine.",
+          "nextNodeId": "T4_Q3_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q3_REM_2",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T4_Q3",
+      "title": "Step 2 Remedial: Mandatory Pre-Weld Checklist",
+      "scenario": "Before striking an arc on any modern heavy equipment, technicians follow two strict electrical safety rules.",
+      "question": "What are the two mandatory steps before welding on heavy machinery?",
+      "expectedAnswerSummary": "Turn off the master disconnect / disconnect the battery negative cable (and ECMs per OEM spec), and clamp the welder ground directly to the exact part being welded.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Disconnect the battery negative cable (and ECMs per OEM manual) AND place the welder ground clamp right on the part being welded.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Isolating the batteries breaks the circuit loop, and clamping directly to the workpiece keeps welding current local. Now retry the main scenario.",
+          "nextNodeId": "T4_Q3"
+        },
+        {
+          "id": "B",
+          "text": "Leave the engine idling and clamp the welder ground to the battery positive post.",
+          "isCorrect": false,
+          "tailoredFeedback": "Never clamp a welder to a battery post or weld on a running machine\u2014that guarantees catastrophic electrical damage.",
+          "nextNodeId": "T4_Q3_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q4",
+      "tier": 4,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Available Voltage vs. Voltage Under Load",
+      "scenario": "A 24V electric fuel transfer pump won't run. When you unplug the pump, your DMM reads 24.5V at the harness connector. However, when you plug the pump back in and back-probe the power wire with the pump switched ON, voltage immediately drops to 1.2V.",
+      "question": "Why did 24.5V disappear the moment the pump was plugged in, and what is wrong with the power feed wire?",
+      "expectedAnswerSummary": "A voltmeter draws almost zero current, so even a single intact strand of copper shows full 24.5V open-circuit. Once the pump tries to draw amperage, that single strand or corroded pin acts like a massive resistor and drops almost all the voltage.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The fuel pump is working normally; 1.2V is enough to run a 24V motor.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. A 24V motor requires near-full system voltage (~22V\u201324V) to spin under load.",
+          "nextNodeId": "T4_Q4_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Severe resistance (a single unbroken wire strand or corroded pin) shows 24.5V with no load, but collapses under the pump's amperage demand.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! This is why seasoned mechanics never trust open-circuit voltage alone\u2014always test voltage with the load connected and turned ON.",
+          "nextNodeId": "T4_Q5"
+        },
+        {
+          "id": "C",
+          "text": "The pump's ground wire is broken open.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. If the pump's ground wire were open, no current could flow and the power wire would remain at 24.5V even when plugged in.",
+          "nextNodeId": "T4_Q4_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "The multimeter switched automatically to Ohms mode when plugged in.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Multimeters do not switch functions on their own\u2014the voltage genuinely collapsed under load.",
+          "nextNodeId": "T4_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q4_REM_1",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T4_Q4",
+      "title": "Step 1 Remedial: The 'Single Strand' Trap",
+      "scenario": "Imagine a 14-gauge wire where 18 out of 19 copper strands have corroded through, leaving just ONE tiny hair-thin strand connected.",
+      "question": "If you unplug the pump and measure voltage on that single hair-thin strand with a digital multimeter, what will it read?",
+      "expectedAnswerSummary": "Full battery voltage (24.5V), because a digital multimeter pulls almost zero amperage to take a reading.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Full battery voltage (24.5V), because the multimeter pulls virtually zero amps.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! With no current flowing, even a tiny strand passes full voltage pressure to your meter.",
+          "nextNodeId": "T4_Q4_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "0.0V, because a multimeter pulls 20 amps through the wire.",
+          "isCorrect": false,
+          "tailoredFeedback": "A digital voltmeter has huge internal resistance (10+ Megaohms) and pulls almost zero current.",
+          "nextNodeId": "T4_Q4_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q4_REM_2",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T4_Q4",
+      "title": "Step 2 Remedial: Testing Under Dynamic Load",
+      "scenario": "Now you plug the fuel pump back into that single-strand wire. The motor tries to pull 8 amps through that one tiny copper strand.",
+      "question": "Why does voltage at the pump crash from 24.5V down to 1.2V when plugged in?",
+      "expectedAnswerSummary": "That single corroded strand acts like a bottleneck/resistor, consuming 23.3V of pressure before it can reach the pump.",
+      "options": [
+        {
+          "id": "A",
+          "text": "The corroded strand acts like a bottleneck, dropping 23.3V across the damaged wire before reaching the pump.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Always verify power with the component plugged in and switched ON (or using a loaded test light). Now retry the main scenario.",
+          "nextNodeId": "T4_Q4"
+        },
+        {
+          "id": "B",
+          "text": "The fuel pump pushes 23.3V backward into the fuse box.",
+          "isCorrect": false,
+          "tailoredFeedback": "A DC motor consumes voltage\u2014it cannot push voltage backward into the battery feed.",
+          "nextNodeId": "T4_Q4_REM_2"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q5",
+      "tier": 4,
+      "isRemedial": false,
+      "remedialStep": 0,
+      "parentQuestionId": null,
+      "title": "Reading a Schematic Splice",
+      "scenario": "Three different cab accessories (windshield wiper, heater blower fan, and radio) all lost power at the exact same moment. You check the 20A 'Cab Accessory' fuse in the main fuse panel\u2014it is intact and shows 24.3V on both top test tabs.",
+      "question": "Using an electrical schematic, what common point between the fuse box and the three cab switches should you inspect first?",
+      "expectedAnswerSummary": "Look on the schematic for a common splice (junction) or a cab bulkhead passthrough connector where that single power wire branches out to feed all three accessories.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Replace all three individual cab switches at the same time.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. Three separate switches will not fail at the exact same second\u2014look for a single shared connection point.",
+          "nextNodeId": "T4_Q5_REM_1"
+        },
+        {
+          "id": "B",
+          "text": "Trace the schematic to a common wire splice (junction) or cab bulkhead connector shared by all three circuits.",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Following the schematic from the good fuse to the branch point (splice or bulkhead pin) isolates the exact spot where all three circuits lost power simultaneously.",
+          "nextNodeId": "COURSE_COMPLETE"
+        },
+        {
+          "id": "C",
+          "text": "Check the starter motor solenoid on the engine.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect. The 20A Cab Accessory fuse already has 24.3V, proving main battery power is reaching the fuse box.",
+          "nextNodeId": "T4_Q5_REM_1"
+        },
+        {
+          "id": "D",
+          "text": "Install a 40A fuse in place of the 20A fuse.",
+          "isCorrect": false,
+          "tailoredFeedback": "Incorrect and dangerous. Never oversize a fuse\u2014besides, the 20A fuse isn't even blown.",
+          "nextNodeId": "T4_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q5_REM_1",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 1,
+      "parentQuestionId": "T4_Q5",
+      "title": "Step 1 Remedial: Tracing Downstream from a Good Fuse",
+      "scenario": "On a schematic, one heavy wire leaves the 20A fuse, passes through a main cab firewall connector, and then splits at a dot called a 'Splice' into three smaller wires feeding the wiper, fan, and radio.",
+      "question": "Since the fuse has 24.3V on both test tabs, is the fault BEFORE the fuse or AFTER the fuse?",
+      "expectedAnswerSummary": "AFTER the fuse\u2014power is successfully leaving the fuse box.",
+      "options": [
+        {
+          "id": "A",
+          "text": "AFTER the fuse (downstream toward the cab).",
+          "isCorrect": true,
+          "tailoredFeedback": "Correct! Testing both top tabs of a mini/ATO fuse confirms power enters AND exits the fuse.",
+          "nextNodeId": "T4_Q5_REM_2"
+        },
+        {
+          "id": "B",
+          "text": "BEFORE the fuse (between the battery and fuse box).",
+          "isCorrect": false,
+          "tailoredFeedback": "If the break were before the fuse, the fuse tabs would read 0V instead of 24.3V.",
+          "nextNodeId": "T4_Q5_REM_1"
+        }
+      ]
+    },
+    {
+      "id": "T4_Q5_REM_2",
+      "tier": 4,
+      "isRemedial": true,
+      "remedialStep": 2,
+      "parentQuestionId": "T4_Q5",
+      "title": "Step 2 Remedial: Finding the Branch Point on a Schematic",
+      "scenario": "Heavy equipment wiring harnesses bundle hundreds of wires together. Rather than running three separate wires all the way from the fuse box, manufacturers run one wire and split it at a factory splice or bulkhead plug.",
+      "question": "When three circuits fed by one fuse die together, where on the schematic should you focus your inspection?",
+      "expectedAnswerSummary": "At the shared bulkhead connector pin or the factory splice where that single feed wire splits into three branches.",
+      "options": [
+        {
+          "id": "A",
+          "text": "At the shared cab bulkhead connector or factory wire splice where the single wire splits into three.",
+          "isCorrect": true,
+          "tailoredFeedback": "Spot on! Schematics show you the exact connector number and splice location so you don't tear the whole dash apart blindly. Now retry the final scenario.",
+          "nextNodeId": "T4_Q5"
+        },
+        {
+          "id": "B",
+          "text": "Inside the windshield wiper motor gearbox.",
+          "isCorrect": false,
+          "tailoredFeedback": "A faulty wiper motor wouldn't shut off the heater fan and radio at the same time.",
+          "nextNodeId": "T4_Q5_REM_2"
+        }
+      ]
+    }
+  ]
+}
